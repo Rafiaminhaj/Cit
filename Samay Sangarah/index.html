@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samay Sangrah</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .clock-box {
+      background:black;
+      color: red;
+      font-size: 3rem;
+      font-weight: bold;
+      border-radius: 1rem;
+      padding: 2rem 3rem;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    }
+    .screen {
+      background-color: #5a5a5a;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      display: inline-block;
+    }
+    
+
+    
+    .clock-container {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      margin-bottom: 1.5rem;
+      
+      
+    }
+    .clock-logo {
+      width: 100%;
+      height: 100%;
+      background-color:white;
+      border-radius:50% ;
+      border: 2px solid black;
+
+    }
+    .in{       
+         width: 5%;
+      height: 5%;
+      position: absolute;
+      top: 48%;
+      left: 48%;
+      background-color: white;
+      border-radius:50%;
+    }
+    .hand {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform-origin: bottom center;
+      transform: translateX(-50%) translateY(-100%) rotate(0deg);
+      background:black;
+      border-radius: 2px;
+    }
+    .hour {
+      width: 6px;
+      height: 60px;
+      background: black;
+      z-index: 10;
+    }
+    .minute {
+      width: 4px;
+      height: 90px;
+      background:black;
+      z-index: 9;
+    }
+    .second {
+      width: 2px;
+      height: 100px;
+      background: black;
+      z-index: 8;
+    }
+  </style>
+</head>
+<body class="bg-orange-500 min-h-screen flex flex-col items-center justify-center">
+
+  <!-- Clock Logo + Hands -->
+  <div class="clock-container">
+    <!-- <img src="clock_with_hands.png" alt="Clock Logo" class="clock-logo" /> -->
+     <div class="clock-logo">
+      <div class="clock-logo relative text-black font-bold text-xl flex items-center justify-center">
+  <div class="in"></div>
+
+  <div class="absolute top-2 left-1/2 transform -translate-x-1/2">12</div>
+  <div class="absolute top-1/2 right-2 transform -translate-y-1/2">3</div>
+  <div class="absolute bottom-2 left-1/2 transform -translate-x-1/2">6</div>
+  <div class="absolute top-1/2 left-2 transform -translate-y-1/2">9</div>
+</div>
+
+        <div class="in"></div>
+     </div>
+    <div id="hour" class="hand hour"></div>
+    <div id="minute" class="hand minute"></div>
+    <div id="second" class="hand second"></div>
+  </div>
+
+  <!-- Clock Display -->
+  <div class="screen">
+    <div id="clock" class="clock-box text-center">00:00:00 AM</div>
+    <div class="indicators">
+      <span class="indicator"></span>
+      <span class="indicator"></span>
+    </div>
+  </div>
+
+  <script>
+    
+  function updateClock() {
+    const now = new Date();
+    let hours = now.getHours();
+    const minutes = now.getMinutes();
+    const seconds = now.getSeconds();
+    const ampm = hours >= 12 ? "PM" : "AM";
+
+    hours = hours % 12;
+    hours = hours ? hours : 12;
+
+    const formattedTime = [
+      hours.toString().padStart(2, "0"),
+      minutes.toString().padStart(2, "0"),
+      seconds.toString().padStart(2, "0"),
+    ].join(":") + ` ${ampm}`;
+    document.getElementById("clock").innerText = formattedTime;
+
+    // Rotate clock hands
+    const hourDeg = (hours + minutes / 60) * 30;
+    const minuteDeg = (minutes + seconds / 60) * 6;
+    const secondDeg = seconds * 6;
+
+    document.getElementById("hour").style.transform =
+      `translateX(-50%) translateY(-100%) rotate(${hourDeg}deg)`;
+    document.getElementById("minute").style.transform =
+      `translateX(-50%) translateY(-100%) rotate(${minuteDeg}deg)`;
+    document.getElementById("second").style.transform =
+      `translateX(-50%) translateY(-100%) rotate(${secondDeg}deg)`;
+  }
+
+  setInterval(updateClock, 1000);
+  updateClock();
+
+
+  </script>
+</body>
+</html>
